@@ -79,7 +79,7 @@ Use a subagent that can edit files and reads the repo's `CLAUDE.md`, such as `ge
 - The repo path, the integration branch, and the branch name, title and scope for `plyline start`. Add `--base <integration branch>` if `git config plyline.base` names another one.
 - The goal, the AC it covers, its scope and what to leave alone.
 - The decisions already made and the shared interfaces it has to follow.
-- What to run to verify the work.
+- What to run to verify the work: the tests the change affects, and whatever `plyline.check` leaves out. `plyline wait` runs the checks in `plyline.check` on the merge.
 - A memory limit for anything that starts containers or runs the whole test suite. The limits of everything running at once must fit in what the plan file says is free. If they don't, make the heavy jobs take turns, and check what is free again before each one.
 - To run one plain command at a time, written the way the allow rules have it, and to change files with the edit tools. Prefixes such as `export PATH=...` and long `&&` chains don't match the rules and bring up permission prompts.
 - To stop when it meets a choice you haven't covered, and ask you.
